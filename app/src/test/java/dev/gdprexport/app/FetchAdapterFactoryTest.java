@@ -1,6 +1,7 @@
 package dev.gdprexport.app;
 
 import dev.gdprexport.export.infra.in.config.SourceSettings;
+import dev.gdprexport.export.infra.out.filesystem.FilesystemFetchAdapter;
 import dev.gdprexport.export.infra.out.jdbc.PostgresFetchAdapter;
 import dev.gdprexport.export.infra.out.mongodb.MongoFetchAdapter;
 import dev.gdprexport.export.infra.out.s3.S3FetchAdapter;
@@ -46,6 +47,16 @@ class FetchAdapterFactoryTest {
 
         assertThat(adapters).singleElement().isInstanceOf(S3FetchAdapter.class);
         assertThat(adapters.getFirst().supports("uploads")).isTrue();
+    }
+
+    @Test
+    void createsAFilesystemAdapterForAFilesystemSource() {
+        var disk = new SourceSettings("disk", "filesystem", Map.of("root", "/data"));
+
+        var adapters = factory.create(List.of(disk));
+
+        assertThat(adapters).singleElement().isInstanceOf(FilesystemFetchAdapter.class);
+        assertThat(adapters.getFirst().supports("disk")).isTrue();
     }
 
     @Test

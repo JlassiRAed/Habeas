@@ -2,6 +2,7 @@ package dev.gdprexport.app;
 
 import dev.gdprexport.export.infra.in.config.SourceSettings;
 import com.mongodb.client.MongoClients;
+import dev.gdprexport.export.infra.out.filesystem.FilesystemFetchAdapter;
 import dev.gdprexport.export.infra.out.jdbc.PostgresFetchAdapter;
 import dev.gdprexport.export.infra.out.mongodb.MongoFetchAdapter;
 import dev.gdprexport.export.infra.out.s3.S3FetchAdapter;
@@ -13,6 +14,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 
 import java.net.URI;
+import java.nio.file.Path;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +25,8 @@ public class FetchAdapterFactory implements AutoCloseable {
 
     private static final Map<String, Builder> BUILDERS =
             Map.of("postgres", FetchAdapterFactory::postgres, "mongodb", FetchAdapterFactory::mongodb,
-                    "s3", FetchAdapterFactory::s3);
+                    "s3", FetchAdapterFactory::s3,
+                    "filesystem", FetchAdapterFactory::filesystem);
 
     private final List<AutoCloseable> resources = new ArrayList<>();
 
@@ -82,6 +85,10 @@ public class FetchAdapterFactory implements AutoCloseable {
         var s3 = client.build();
         resources.add(s3);
         return new S3FetchAdapter(source.name(), s3, setting(source, "bucket"));
+    }
+
+    private static FetchDatasetPort filesystem(SourceSettings source, List<AutoCloseable> resources) {
+        return new FilesystemFetchAdapter(source.name(), Path.of(setting(source, "root")));
     }
 
     private static String setting(SourceSettings source, String key) {

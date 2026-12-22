@@ -1,0 +1,24 @@
+sources:
+  - name: disk
+    type: filesystem
+    connection:
+      root: ${FILES_ROOT}
+
+categories:
+  - name: avatar
+    label: Your profile picture
+    dataset:
+      source: disk
+      entity: avatars/{userId}/
+      match: userId
+      alias:
+        lastModified: modified on
+
+  - name: documents
+    label: Documents you uploaded
+    dataset:
+      source: disk
+      entity: documents/{userId}/
+      match: userId
+      alias:
+        lastModified: modified on

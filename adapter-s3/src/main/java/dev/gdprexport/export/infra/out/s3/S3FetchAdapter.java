@@ -4,6 +4,7 @@ import dev.gdprexport.export.domain.BinaryFile;
 import dev.gdprexport.export.domain.DataRecord;
 import dev.gdprexport.export.domain.DatasetSpec;
 import dev.gdprexport.export.domain.FetchException;
+import dev.gdprexport.export.domain.SubjectFolder;
 import dev.gdprexport.export.port.out.FetchDatasetPort;
 import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -37,7 +38,7 @@ public class S3FetchAdapter implements FetchDatasetPort {
 
     @Override
     public Stream<DataRecord> fetch(DatasetSpec dataset, Object key) {
-        String prefix = prefixOf(dataset, String.valueOf(key));
+        String prefix = SubjectFolder.of(dataset, key);
         try {
             List<S3Object> objects = s3.listObjectsV2Paginator(request -> request.bucket(bucket).prefix(prefix))
                     .contents().stream()
@@ -47,18 +48,6 @@ public class S3FetchAdapter implements FetchDatasetPort {
         } catch (SdkException failure) {
             throw new FetchException(dataset.name(), failure);
         }
-    }
-
-    private static String prefixOf(DatasetSpec dataset, String key) {
-        String placeholder = "{" + dataset.matchField() + "}";
-        if (!dataset.entity().contains(placeholder)) {
-            throw new FetchException(dataset.name(), "the entity must contain the placeholder " + placeholder);
-        }
-        if (key.isBlank() || key.contains(FOLDER_SEPARATOR) || key.contains("..")) {
-            throw new FetchException(dataset.name(), "the subject id cannot be used in a storage path");
-        }
-        String prefix = dataset.entity().replace(placeholder, key);
-        return prefix.endsWith(FOLDER_SEPARATOR) ? prefix : prefix + FOLDER_SEPARATOR;
     }
 
     private DataRecord toRecord(S3Object object, String prefix) {

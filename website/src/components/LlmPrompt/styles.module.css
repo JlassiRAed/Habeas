@@ -1,0 +1,25 @@
+.card {
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.header {
+  align-items: center;
+  background: var(--ifm-color-emphasis-100);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.prompt {
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  padding: 1rem;
+  white-space: pre-wrap;
+}

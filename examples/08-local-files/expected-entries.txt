@@ -1,0 +1,9 @@
+README.txt
+manifest.json
+your-profile-picture/data.csv
+your-profile-picture/data.json
+your-profile-picture/files/avatar.png
+documents-you-uploaded/data.csv
+documents-you-uploaded/data.json
+documents-you-uploaded/files/id-card-scan.txt
+documents-you-uploaded/files/rental-agreement.txt

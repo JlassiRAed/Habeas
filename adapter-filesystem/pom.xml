@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.gdprexport</groupId>
+        <artifactId>gdpr-export-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>gdpr-export-adapter-filesystem</artifactId>
+    <name>GDPR Export Filesystem Adapter</name>
+    <description>Reads the files a data subject owns in a folder of the local file system.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.gdprexport</groupId>
+            <artifactId>gdpr-export-core</artifactId>
+        </dependency>
+    </dependencies>
+</project>

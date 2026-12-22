@@ -24,6 +24,7 @@
         <module>adapter-jdbc</module>
         <module>adapter-mongodb</module>
         <module>adapter-s3</module>
+        <module>adapter-filesystem</module>
         <module>adapter-crypto</module>
         <module>adapter-archive</module>
         <module>adapter-storage-azure</module>
