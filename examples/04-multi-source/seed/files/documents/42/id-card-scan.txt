@@ -1,0 +1,1 @@
+Demo scan of the identity card of customer 42.

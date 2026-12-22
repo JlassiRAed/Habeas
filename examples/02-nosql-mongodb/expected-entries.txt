@@ -1,0 +1,6 @@
+README.txt
+manifest.json
+your-profile/data.csv
+your-profile/data.json
+notes-from-our-customer-service/data.csv
+notes-from-our-customer-service/data.json

@@ -1,0 +1,28 @@
+sources:
+  - name: crm
+    type: mongodb
+    connection:
+      url: ${CRM_MONGO_URL}
+      database: ${CRM_MONGO_DATABASE}
+
+categories:
+  - name: profile
+    label: Your profile
+    dataset:
+      source: crm
+      entity: profiles
+      match: userId
+      exclude: [_id, userId, internalScore]
+      alias:
+        displayName: name
+        createdAt: registered on
+
+  - name: notes
+    label: Notes from our customer service
+    dataset:
+      source: crm
+      entity: notes
+      match: userId
+      exclude: [_id, userId]
+      alias:
+        writtenAt: written on

@@ -1,0 +1,49 @@
+name: gdpr-export-05-encrypted
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./seed:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d export_engine"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    command: azurite-blob --blobHost 0.0.0.0
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10000"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  export-service:
+    build:
+      context: ../..
+    depends_on:
+      postgres:
+        condition: service_healthy
+      azurite:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./export-config.yml:/config/export.yml:ro
+    environment:
+      EXPORT_API_KEY: ${EXPORT_API_KEY}
+      EXPORT_DB_URL: jdbc:postgresql://postgres:5432/export_engine
+      EXPORT_DB_USER: demo
+      EXPORT_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      EXPORT_AZURE_CONNECTION_STRING: >-
+        DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;
+      SHOP_DB_URL: jdbc:postgresql://postgres:5432/shop
+      SHOP_DB_USER: demo
+      SHOP_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      EXPORT_ENCRYPTION_KEY: ${EXPORT_ENCRYPTION_KEY}

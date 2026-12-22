@@ -1,0 +1,33 @@
+sources:
+  - name: shop
+    type: postgres
+    connection:
+      url: ${SHOP_DB_URL}
+      username: ${SHOP_DB_USER}
+      password: ${SHOP_DB_PASSWORD}
+
+categories:
+  - name: account
+    label: Your account
+    dataset:
+      source: shop
+      entity: customers
+      match: id
+      exclude: [password_hash]
+      alias:
+        full_name: name
+        created_at: registered on
+      children:
+        - name: orders
+          entity: orders
+          match: customer_id
+          parent: id
+          exclude: [customer_id]
+          alias:
+            placed_at: ordered on
+          children:
+            - name: items
+              entity: order_items
+              match: order_id
+              parent: id
+              exclude: [order_id]

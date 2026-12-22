@@ -1,0 +1,28 @@
+sources:
+  - name: shop
+    type: postgres
+    connection:
+      url: ${SHOP_DB_URL}
+      username: ${SHOP_DB_USER}
+      password: ${SHOP_DB_PASSWORD}
+
+decryptors:
+  - name: app-key
+    type: aes-gcm
+    settings:
+      key: ${EXPORT_ENCRYPTION_KEY}
+
+categories:
+  - name: account
+    label: Your account
+    dataset:
+      source: shop
+      entity: customers
+      match: id
+      exclude: [password_hash]
+      decrypt:
+        national_id: app-key
+        phone: app-key
+      alias:
+        full_name: name
+        national_id: national identity number

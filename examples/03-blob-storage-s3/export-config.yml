@@ -1,0 +1,28 @@
+sources:
+  - name: uploads
+    type: s3
+    connection:
+      endpoint: ${UPLOADS_S3_ENDPOINT}
+      region: ${UPLOADS_S3_REGION}
+      access-key: ${UPLOADS_S3_ACCESS_KEY}
+      secret-key: ${UPLOADS_S3_SECRET_KEY}
+      bucket: ${UPLOADS_S3_BUCKET}
+
+categories:
+  - name: avatar
+    label: Your profile picture
+    dataset:
+      source: uploads
+      entity: avatars/{userId}/
+      match: userId
+      alias:
+        lastModified: uploaded on
+
+  - name: documents
+    label: Documents you uploaded
+    dataset:
+      source: uploads
+      entity: documents/{userId}/
+      match: userId
+      alias:
+        lastModified: uploaded on

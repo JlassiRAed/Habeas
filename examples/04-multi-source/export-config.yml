@@ -1,0 +1,65 @@
+sources:
+  - name: shop
+    type: postgres
+    connection:
+      url: ${SHOP_DB_URL}
+      username: ${SHOP_DB_USER}
+      password: ${SHOP_DB_PASSWORD}
+  - name: crm
+    type: mongodb
+    connection:
+      url: ${CRM_MONGO_URL}
+      database: ${CRM_MONGO_DATABASE}
+  - name: uploads
+    type: s3
+    connection:
+      endpoint: ${UPLOADS_S3_ENDPOINT}
+      region: ${UPLOADS_S3_REGION}
+      access-key: ${UPLOADS_S3_ACCESS_KEY}
+      secret-key: ${UPLOADS_S3_SECRET_KEY}
+      bucket: ${UPLOADS_S3_BUCKET}
+
+categories:
+  - name: account
+    label: Your account and orders
+    dataset:
+      source: shop
+      entity: customers
+      match: id
+      exclude: [password_hash]
+      alias:
+        full_name: name
+        created_at: registered on
+      children:
+        - name: orders
+          entity: orders
+          match: customer_id
+          parent: id
+          exclude: [customer_id]
+          alias:
+            placed_at: ordered on
+          children:
+            - name: items
+              entity: order_items
+              match: order_id
+              parent: id
+              exclude: [order_id]
+
+  - name: notes
+    label: Notes from our customer service
+    dataset:
+      source: crm
+      entity: notes
+      match: userId
+      exclude: [_id, userId]
+      alias:
+        writtenAt: written on
+
+  - name: documents
+    label: Documents you uploaded
+    dataset:
+      source: uploads
+      entity: documents/{userId}/
+      match: userId
+      alias:
+        lastModified: uploaded on

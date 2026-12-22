@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: gdpr-export
+  datasource:
+    url: ${EXPORT_DB_URL}
+    username: ${EXPORT_DB_USER}
+    password: ${EXPORT_DB_PASSWORD}
+
+export:
+  config-file: ${EXPORT_CONFIG_FILE:/config/export.yml}
+  api-key: ${EXPORT_API_KEY}
+  work-directory: ${EXPORT_WORK_DIRECTORY:${java.io.tmpdir}/gdpr-export}
+  max-attempts: 3
+  link-validity: 1h
+  retention: 7d
+  expiry-schedule: "0 * * * *"
+  azure:
+    connection-string: ${EXPORT_AZURE_CONNECTION_STRING}
+    container: ${EXPORT_AZURE_CONTAINER:exports}
+
+jobrunr:
+  background-job-server:
+    enabled: true
+    poll-interval-in-seconds: 5
+  jobs:
+    default-number-of-retries: 10
