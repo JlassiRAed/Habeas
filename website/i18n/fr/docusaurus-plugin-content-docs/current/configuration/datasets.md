@@ -77,10 +77,10 @@ Dans l'exemple, les `orders` sont les lignes de `orders` dont `customer_id` est 
 - Un champ peut être exclu et servir quand même de clé de jointure : les exclusions sont appliquées **après** la lecture des enfants.
 - `alias` renomme un champ seulement dans l'archive. Servez-vous-en pour remplacer des noms techniques par des mots que la personne comprend.
 
-:::warning Excluez ce que la personne ne doit pas recevoir
-Habeas exporte **chaque champ** des enregistrements qu'il lit, sauf ceux que vous excluez. Relisez chaque dataset et
-excluez les champs internes, ou qui contiennent des données sur d'autres personnes.
-:::
+> **Excluez ce que la personne ne doit pas recevoir**
+>
+> Habeas exporte **chaque champ** des enregistrements qu'il lit, sauf ceux que vous excluez. Relisez chaque dataset et
+> excluez les champs internes, ou qui contiennent des données sur d'autres personnes.
 
 ## Règles vérifiées au démarrage
 

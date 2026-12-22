@@ -39,7 +39,7 @@ claire (fichiers JSON et CSV, plus les fichiers qu'elle a déposés), la conserv
 | Résoudre un problème | [Dépannage](./troubleshooting.md) |
 | Utiliser un assistant IA | [Utiliser un LLM](./llm.md) |
 
-:::tip Vous utilisez un assistant IA ?
-Chaque page importante a un bloc **Copier pour votre LLM**, et toute la documentation est disponible en texte brut à
-`/fr/llms-full.txt`. Voir [Utiliser un LLM](./llm.md).
-:::
+> **Vous utilisez un assistant IA ?**
+>
+> Chaque page importante a un bloc **Copier pour votre LLM**, et toute la documentation est disponible en texte brut à
+> `/fr/llms-full.txt`. Voir [Utiliser un LLM](./llm.md).

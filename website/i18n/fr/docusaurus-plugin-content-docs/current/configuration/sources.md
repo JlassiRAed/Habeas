@@ -45,10 +45,10 @@ Donnez au service un accès en **lecture seule** à ce qu'il exporte.
 Dans un dataset, `entity` est une **table** et `match` une **colonne**. L'identifiant est comparé à la colonne quel que soit
 son type (texte, entier, uuid).
 
-:::note Types de colonnes particuliers
-Les types simples (texte, nombres, dates, booléens, décimaux) sont exportés tels quels. Les colonnes de types propres à PostgreSQL
-(tableaux, JSON) peuvent faire échouer la catégorie. Exposez ces données par une vue aux types simples.
-:::
+> **Types de colonnes particuliers**
+>
+> Les types simples (texte, nombres, dates, booléens, décimaux) sont exportés tels quels. Les colonnes de types propres à PostgreSQL
+> (tableaux, JSON) peuvent faire échouer la catégorie. Exposez ces données par une vue aux types simples.
 
 ## MongoDB
 

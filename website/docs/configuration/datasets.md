@@ -77,10 +77,10 @@ In the example, `orders` are the rows of `orders` whose `customer_id` equals the
 - A field can be excluded and still be used as a join key: exclusions are applied **after** children are read.
 - `alias` renames a field only in the archive. Use it to replace technical names by words the person understands.
 
-:::warning Exclude what the person must not receive
-Habeas exports **every field** of the records it reads, except those you exclude. Review each dataset and
-exclude fields that are internal, or that contain data about other people.
-:::
+> **Exclude what the person must not receive**
+>
+> Habeas exports **every field** of the records it reads, except those you exclude. Review each dataset and
+> exclude fields that are internal, or that contain data about other people.
 
 ## Rules checked at startup
 

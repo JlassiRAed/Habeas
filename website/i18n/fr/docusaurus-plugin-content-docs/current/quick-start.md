@@ -66,6 +66,6 @@ docker compose down -v
 - Regardez le fichier qui a piloté cet export : `examples/01-relational-postgres/export-config.yml`, expliqué dans [Datasets](./configuration/datasets.md).
 - Essayez les autres [exemples](./examples.md) : MongoDB, fichiers, plusieurs stockages à la fois, champs chiffrés.
 
-:::note Valeurs de démo
-La clé d'API `demo-api-key` et tous les mots de passe des exemples sont des valeurs de démo publiques. Ne les réutilisez jamais.
-:::
+> **Valeurs de démo**
+>
+> La clé d'API `demo-api-key` et tous les mots de passe des exemples sont des valeurs de démo publiques. Ne les réutilisez jamais.

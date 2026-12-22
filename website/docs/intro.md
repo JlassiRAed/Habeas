@@ -39,7 +39,7 @@ You send a user id. Habeas reads that person's data from your data stores, build
 | Fix a problem | [Troubleshooting](./troubleshooting.md) |
 | Use an AI assistant | [Using an LLM](./llm.md) |
 
-:::tip Using an AI assistant?
-Every important page has a **Copy for your LLM** block, and the whole documentation is available as plain text at
-`/llms-full.txt`. See [Using an LLM](./llm.md).
-:::
+> **Using an AI assistant?**
+>
+> Every important page has a **Copy for your LLM** block, and the whole documentation is available as plain text at
+> `/llms-full.txt`. See [Using an LLM](./llm.md).

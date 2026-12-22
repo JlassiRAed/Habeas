@@ -45,10 +45,10 @@ Grant the service **read-only** access to what it exports.
 In a dataset, `entity` is a **table** and `match` a **column**. The subject id is compared with the column whatever
 its type (text, integer, uuid).
 
-:::note Exotic column types
-Plain types (text, numbers, dates, booleans, decimals) are exported as is. Columns of types specific to PostgreSQL
-(arrays, JSON) may make the category fail. Expose such data through a view with plain types.
-:::
+> **Exotic column types**
+>
+> Plain types (text, numbers, dates, booleans, decimals) are exported as is. Columns of types specific to PostgreSQL
+> (arrays, JSON) may make the category fail. Expose such data through a view with plain types.
 
 ## MongoDB
 

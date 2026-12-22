@@ -66,6 +66,6 @@ docker compose down -v
 - Look at the file that drove this export: `examples/01-relational-postgres/export-config.yml`, explained in [Datasets](./configuration/datasets.md).
 - Try the other [examples](./examples.md): MongoDB, files, several stores at once, encrypted fields.
 
-:::note Demo values
-The API key `demo-api-key` and every password in the examples are public demo values. Never reuse them.
-:::
+> **Demo values**
+>
+> The API key `demo-api-key` and every password in the examples are public demo values. Never reuse them.

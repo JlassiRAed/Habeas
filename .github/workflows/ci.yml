@@ -32,4 +32,4 @@ jobs:
           - 08-local-files
     steps:
       - uses: actions/checkout@v7
-      - run: examples/smoke-test.sh ${{ matrix.example }}
+      - run: bash examples/smoke-test.sh ${{ matrix.example }}
